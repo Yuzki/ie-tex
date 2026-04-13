@@ -1,0 +1,29 @@
+\input regression-test.tex
+\documentclass{article}
+\usepackage{translit-proto-indo-european}
+
+\ExplSyntaxOn
+\cs_set:Npn \__ie_translit_use: {}
+\NewDocumentCommand \ieTestCase { m m }
+  {
+    \use:c {#1} {#2}
+    \TYPE{RESULT=\tl_to_str:N \l__ie_translit_result_tl}
+  }
+\ExplSyntaxOff
+
+\begin{document}
+\START
+\TEST{PIE vowels}
+  {
+    \ieTestCase{translitProtoIndoEuropean}{;aa/:aa/;ee/;oo/oo}
+  }
+\TEST{PIE ordered replacements}
+  {
+    \ieTestCase{translitProtoIndoEuropean}{;.n/.n/;.m/.m/g'h/g'/k'}
+  }
+\TEST{PIE laryngeals and semivowels}
+  {
+    \ieTestCase{translitProtoIndoEuropean}{gwh/gw/kw/dh/bh/y/w/h1/h2/h3}
+  }
+\END
+\end{document}

@@ -1,0 +1,98 @@
+\RequirePackage{translit-core}
+
+\ProvidesExplPackage
+  {translit-avestan}
+  {2026-04-13}
+  {0.1.0}
+  {Avestan transliteration}
+
+\ExplSyntaxOn
+
+\cs_new_protected:Npn \__ie_translit_rules_avestan:
+  {
+    \__ie_translit_rule:nn { ;aa } { ā́ }
+    \__ie_translit_rule:nn { ;AA } { Ā́ }
+    \__ie_translit_rule:fn { \c_colon_str aa } { ā̀ }
+    \__ie_translit_rule:fn { \c_colon_str AA } { Ā̀ }
+    \__ie_translit_rule:nn { ,,aa } { ā̊ }
+    \__ie_translit_rule:nn { ;a } { á }
+    \__ie_translit_rule:nn { ;A } { Á }
+    \__ie_translit_rule:fn { \c_colon_str a } { à }
+    \__ie_translit_rule:fn { \c_colon_str A } { À }
+    \__ie_translit_rule:nn { aa } { ā }
+    \__ie_translit_rule:nn { AA } { Ā }
+    \__ie_translit_rule:nn { .a } { ą }
+    \__ie_translit_rule:nn { ,a } { å }
+    \__ie_translit_rule:nn { ..ee } { ə̄ }
+    \__ie_translit_rule:nn { .e } { ə }
+    \__ie_translit_rule:nn { ;ii } { ī́ }
+    \__ie_translit_rule:nn { ;II } { Ī́ }
+    \__ie_translit_rule:fn { \c_colon_str ii } { ī̀ }
+    \__ie_translit_rule:fn { \c_colon_str II } { Ī̀ }
+    \__ie_translit_rule:nn { ;i } { í }
+    \__ie_translit_rule:nn { ;I } { Í }
+    \__ie_translit_rule:fn { \c_colon_str i } { ì }
+    \__ie_translit_rule:fn { \c_colon_str I } { Ì }
+    \__ie_translit_rule:nn { .i } { į }
+    \__ie_translit_rule:nn { ii } { ī }
+    \__ie_translit_rule:nn { II } { Ī }
+    \__ie_translit_rule:nn { ;uu } { ū́ }
+    \__ie_translit_rule:nn { ;UU } { Ū́ }
+    \__ie_translit_rule:fn { \c_colon_str uu } { ū̀ }
+    \__ie_translit_rule:fn { \c_colon_str UU } { Ū̀ }
+    \__ie_translit_rule:nn { ;u } { ú }
+    \__ie_translit_rule:nn { ;U } { Ú }
+    \__ie_translit_rule:fn { \c_colon_str u } { ù }
+    \__ie_translit_rule:fn { \c_colon_str U } { Ù }
+    \__ie_translit_rule:nn { uu } { ū }
+    \__ie_translit_rule:nn { UU } { Ū }
+    \__ie_translit_rule:nn { ;ee } { ḗ }
+    \__ie_translit_rule:nn { ;EE } { Ḗ }
+    \__ie_translit_rule:fn { \c_colon_str ee } { ḕ }
+    \__ie_translit_rule:fn { \c_colon_str EE } { Ḕ }
+    \__ie_translit_rule:nn { ee } { ē }
+    \__ie_translit_rule:nn { EE } { Ē }
+    \__ie_translit_rule:nn { .e } { ə }
+    \__ie_translit_rule:nn { ;e } { é }
+    \__ie_translit_rule:nn { ;E } { É }
+    \__ie_translit_rule:fn { \c_colon_str e } { è }
+    \__ie_translit_rule:fn { \c_colon_str E } { È }
+    \__ie_translit_rule:nn { ;oo } { ṓ }
+    \__ie_translit_rule:nn { ;OO } { Ṓ }
+    \__ie_translit_rule:fn { \c_colon_str oo } { ṑ }
+    \__ie_translit_rule:fn { \c_colon_str OO } { Ṑ }
+    \__ie_translit_rule:nn { oo } { ō }
+    \__ie_translit_rule:nn { OO } { Ō }
+    \__ie_translit_rule:nn { ;o } { ó }
+    \__ie_translit_rule:nn { ;O } { Ó }
+    \__ie_translit_rule:fn { \c_colon_str o } { ò }
+    \__ie_translit_rule:fn { \c_colon_str O } { Ò }
+    \__ie_translit_rule:fn { ; \c_colon_str n } { ŋ́ }
+    \__ie_translit_rule:fn { \c_colon_str nw } { ŋʷ }
+    \__ie_translit_rule:fn { \c_colon_str n } { ŋ }
+    \__ie_translit_rule:nn { .n } { ṇ }
+    \__ie_translit_rule:nn { ;n } { ń }
+    \__ie_translit_rule:nn { ;c } { č }
+    \__ie_translit_rule:nn { ;j } { ǰ }
+    \__ie_translit_rule:nn { ,t } { t̰ }
+    \__ie_translit_rule:nn { .t } { ṭ }
+    \__ie_translit_rule:nn { th } { ϑ }
+    \__ie_translit_rule:nn { dh } { δ }
+    \__ie_translit_rule:nn { bh } { β }
+    \__ie_translit_rule:nn { ;sh } { š́ }
+    \__ie_translit_rule:nn { .sh } { ṣ̌ }
+    \__ie_translit_rule:nn { sh } { š }
+    \__ie_translit_rule:nn { zh } { ž }
+    \__ie_translit_rule:nn { gh } { γ }
+    \__ie_translit_rule:nn { ;kh } { x́ }
+    \__ie_translit_rule:nn { kh } { x }
+    \__ie_translit_rule:nn { xw } { xʷ }
+    \__ie_translit_rule:nn { xv } { xᵛ }
+  }
+
+\NewDocumentCommand \translitAvestan { m }
+  { \__ie_translit_apply:nn {#1} { \__ie_translit_rules_avestan: } }
+
+\ExplSyntaxOff
+
+\endinput

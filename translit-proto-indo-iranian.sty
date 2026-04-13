@@ -1,0 +1,78 @@
+\RequirePackage{translit-core}
+
+\ProvidesExplPackage
+  {translit-proto-indo-iranian}
+  {2026-04-13}
+  {0.1.0}
+  {Proto-Indo-Iranian transliteration}
+
+\ExplSyntaxOn
+
+\cs_new_protected:Npn \__ie_translit_rules_proto_indo_iranian:
+  {
+    \__ie_translit_rule:nn { ;aa } { ā́ }
+    \__ie_translit_rule:fn { \c_colon_str aa } { ā̀ }
+    \__ie_translit_rule:nn { ;a } { á }
+    \__ie_translit_rule:fn { \c_colon_str a } { à }
+    \__ie_translit_rule:nn { "a } { ä }
+    \__ie_translit_rule:nn { aa } { ā }
+    \__ie_translit_rule:nn { ;ii } { ī́ }
+    \__ie_translit_rule:fn { \c_colon_str ii } { ī̀ }
+    \__ie_translit_rule:nn { ;i } { í }
+    \__ie_translit_rule:fn { \c_colon_str i } { ì }
+    \__ie_translit_rule:nn { "i } { ï }
+    \__ie_translit_rule:nn { ii } { ī }
+    \__ie_translit_rule:nn { ;uu } { ū́ }
+    \__ie_translit_rule:fn { \c_colon_str uu } { ū̀ }
+    \__ie_translit_rule:nn { ;u } { ú }
+    \__ie_translit_rule:fn { \c_colon_str u } { ù }
+    \__ie_translit_rule:nn { "u } { ü }
+    \__ie_translit_rule:nn { uu } { ū }
+    \__ie_translit_rule:nn { ;e } { é }
+    \__ie_translit_rule:fn { \c_colon_str e } { è }
+    \__ie_translit_rule:nn { "e } { ë }
+    \__ie_translit_rule:nn { ;.e } { ə́ }
+    \__ie_translit_rule:nn { .e } { ə }
+    \__ie_translit_rule:nn { ;o } { ó }
+    \__ie_translit_rule:fn { \c_colon_str o } { ò }
+    \__ie_translit_rule:nn { "o } { ö }
+    \__ie_translit_rule:nn { ;..rr } { r̥̅́ }
+    \__ie_translit_rule:fn { \c_colon_str ..rr } { r̥̅̀ }
+    \__ie_translit_rule:nn { ..rr } { r̥̅ }
+    \__ie_translit_rule:nn { ;.r } { ŕ̥ }
+    \__ie_translit_rule:fn { \c_colon_str .r } { r̥̀ }
+    \__ie_translit_rule:nn { .r } { r̥ }
+    \__ie_translit_rule:nn { ;..ll } { l̥̅́ }
+    \__ie_translit_rule:fn { \c_colon_str ..ll } { l̥̅̀ }
+    \__ie_translit_rule:nn { ..ll } { l̥̅ }
+    \__ie_translit_rule:nn { ;.l } { ĺ̥ }
+    \__ie_translit_rule:fn { \c_colon_str .l } { l̥̀ }
+    \__ie_translit_rule:nn { .l } { l̥ }
+    \__ie_translit_rule:nn { .n } { n̥ }
+    \__ie_translit_rule:nn { .m } { m̥ }
+    \__ie_translit_rule:nn { \c_colon_str n } { ŋ }
+    \__ie_translit_rule:nn { sh } { š }
+    \__ie_translit_rule:nn { zh } { ž }
+    \__ie_translit_rule:nn { gh } { gʰ }
+    \__ie_translit_rule:nn { ;ch } { čʰ }
+    \__ie_translit_rule:nn { ;jh } { ǰʰ }
+    \__ie_translit_rule:fn { \c_colon_str jh } { j́ʰ }
+    \__ie_translit_rule:nn { ;j } { ǰ }
+    \__ie_translit_rule:nn { ;c } { č }
+    \__ie_translit_rule:fn { \c_colon_str j } { j́ }
+    \__ie_translit_rule:fn { \c_colon_str c } { ć }
+    \__ie_translit_rule:nn { dh } { dʰ }
+    \__ie_translit_rule:nn { bh } { bʰ }
+    \__ie_translit_rule:nn { y } { i̯ }
+    \__ie_translit_rule:nn { w } { u̯ }
+    \__ie_translit_rule:nn { h1 } { h₁ }
+    \__ie_translit_rule:nn { h2 } { h₂ }
+    \__ie_translit_rule:nn { h3 } { h₃ }
+  }
+
+\NewDocumentCommand \translitProtoIndoIranian { m }
+  { \__ie_translit_apply:nn {#1} { \__ie_translit_rules_proto_indo_iranian: } }
+
+\ExplSyntaxOff
+
+\endinput

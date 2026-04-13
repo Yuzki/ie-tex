@@ -1,0 +1,29 @@
+\input regression-test.tex
+\documentclass{article}
+\usepackage{translit-sanskrit}
+
+\ExplSyntaxOn
+\cs_set:Npn \__ie_translit_use: {}
+\NewDocumentCommand \ieTestCase { m m }
+  {
+    \use:c {#1} {#2}
+    \TYPE{RESULT=\tl_to_str:N \l__ie_translit_result_tl}
+  }
+\ExplSyntaxOff
+
+\begin{document}
+\START
+\TEST{Sanskrit vowels}
+  {
+    \ieTestCase{translitSanskrit}{;aa/:aa/;a/:a/"a/aa}
+  }
+\TEST{Sanskrit liquids}
+  {
+    \ieTestCase{translitSanskrit}{;..rr/:..rr/..rr/;.r/:.r/.r}
+  }
+\TEST{Sanskrit consonants}
+  {
+    \ieTestCase{translitSanskrit}{;n/:n/.t/.d/;s/.s/.h/.m/:m/;m}
+  }
+\END
+\end{document}

@@ -1,0 +1,77 @@
+\RequirePackage{translit-core}
+
+\ProvidesExplPackage
+  {translit-proto-indo-european}
+  {2026-04-13}
+  {0.1.0}
+  {Proto-Indo-European transliteration}
+
+\ExplSyntaxOn
+
+\cs_new_protected:Npn \__ie_translit_rules_proto_indo_european:
+  {
+    \__ie_translit_rule:nn { ;aa } { ā́ }
+    \__ie_translit_rule:fn { \c_colon_str aa } { ā̀ }
+    \__ie_translit_rule:nn { ;a } { á }
+    \__ie_translit_rule:fn { \c_colon_str a } { à }
+    \__ie_translit_rule:nn { "a } { ä }
+    \__ie_translit_rule:nn { aa } { ā }
+    \__ie_translit_rule:nn { ;ii } { ī́ }
+    \__ie_translit_rule:fn { \c_colon_str ii } { ī̀ }
+    \__ie_translit_rule:nn { ;i } { í }
+    \__ie_translit_rule:fn { \c_colon_str i } { ì }
+    \__ie_translit_rule:nn { "i } { ï }
+    \__ie_translit_rule:nn { ii } { ī }
+    \__ie_translit_rule:nn { ;uu } { ū́ }
+    \__ie_translit_rule:fn { \c_colon_str uu } { ū̀ }
+    \__ie_translit_rule:nn { ;u } { ú }
+    \__ie_translit_rule:fn { \c_colon_str u } { ù }
+    \__ie_translit_rule:nn { "u } { ü }
+    \__ie_translit_rule:nn { uu } { ū }
+    \__ie_translit_rule:nn { ;ee } { ḗ }
+    \__ie_translit_rule:nn { ;e } { é }
+    \__ie_translit_rule:fn { \c_colon_str e } { è }
+    \__ie_translit_rule:nn { "e } { ë }
+    \__ie_translit_rule:nn { ;oo } { ṓ }
+    \__ie_translit_rule:nn { oo } { ō }
+    \__ie_translit_rule:nn { ;o } { ó }
+    \__ie_translit_rule:fn { \c_colon_str o } { ò }
+    \__ie_translit_rule:nn { "o } { ö }
+    \__ie_translit_rule:nn { ;..rr } { r̥̅́ }
+    \__ie_translit_rule:fn { \c_colon_str ..rr } { r̥̅̀ }
+    \__ie_translit_rule:nn { ..rr } { r̥̅ }
+    \__ie_translit_rule:nn { ;.r } { ŕ̥ }
+    \__ie_translit_rule:fn { \c_colon_str .r } { r̥̀ }
+    \__ie_translit_rule:nn { .r } { r̥ }
+    \__ie_translit_rule:nn { ;..ll } { l̥̅́ }
+    \__ie_translit_rule:fn { \c_colon_str ..ll } { l̥̅̀ }
+    \__ie_translit_rule:nn { ..ll } { l̥̅ }
+    \__ie_translit_rule:nn { ;.l } { ĺ̥ }
+    \__ie_translit_rule:fn { \c_colon_str .l } { l̥̀ }
+    \__ie_translit_rule:nn { .l } { l̥ }
+    \__ie_translit_rule:nn { ;.n } { ń̥ }
+    \__ie_translit_rule:nn { .n } { n̥ }
+    \__ie_translit_rule:nn { ;.m } { ḿ̥ }
+    \__ie_translit_rule:nn { .m } { m̥ }
+    \__ie_translit_rule:nn { gh } { gʰ }
+    \__ie_translit_rule:nn { g'h } { g̑ʰ }
+    \__ie_translit_rule:nn { g' } { g̑ }
+    \__ie_translit_rule:nn { k' } { k̑ }
+    \__ie_translit_rule:nn { gwh } { gʷʰ }
+    \__ie_translit_rule:nn { gw } { gʷ }
+    \__ie_translit_rule:nn { kw } { kʷ }
+    \__ie_translit_rule:nn { dh } { dʰ }
+    \__ie_translit_rule:nn { bh } { bʰ }
+    \__ie_translit_rule:nn { y } { i̯ }
+    \__ie_translit_rule:nn { w } { u̯ }
+    \__ie_translit_rule:nn { h1 } { h{\rm \textsubscript{1}} }
+    \__ie_translit_rule:nn { h2 } { h{\rm \textsubscript{2}} }
+    \__ie_translit_rule:nn { h3 } { h{\rm \textsubscript{3}} }
+  }
+
+\NewDocumentCommand \translitProtoIndoEuropean { m }
+  { \__ie_translit_apply:nn {#1} { \__ie_translit_rules_proto_indo_european: } }
+
+\ExplSyntaxOff
+
+\endinput
