@@ -1,0 +1,125 @@
+\RequirePackage{translit-core}
+
+\ProvidesExplPackage
+  {translit-sanskrit}
+  {2026-04-13}
+  {0.1.0}
+  {Sanskrit transliteration}
+
+\ExplSyntaxOn
+
+\cs_new_protected:Npn \__ie_translit_rules_sanskrit:
+  {
+    \__ie_translit_rule:nn { ;aa } { ā́ }
+    \__ie_translit_rule:nn { ;AA } { Ā́ }
+    \__ie_translit_rule:fn { \c_colon_str aa } { ā̀ }
+    \__ie_translit_rule:fn { \c_colon_str AA } { Ā̀ }
+    \__ie_translit_rule:nn { ;a } { á }
+    \__ie_translit_rule:nn { ;A } { Á }
+    \__ie_translit_rule:fn { \c_colon_str a } { à }
+    \__ie_translit_rule:fn { \c_colon_str A } { À }
+    \__ie_translit_rule:nn { "a } { ä }
+    \__ie_translit_rule:nn { "A } { Ä }
+    \__ie_translit_rule:nn { aa } { ā }
+    \__ie_translit_rule:nn { AA } { Ā }
+    \__ie_translit_rule:nn { \c_tilde_str a } { ã }
+    \__ie_translit_rule:nn { ;ii } { ī́ }
+    \__ie_translit_rule:nn { ;II } { Ī́ }
+    \__ie_translit_rule:fn { \c_colon_str ii } { ī̀ }
+    \__ie_translit_rule:fn { \c_colon_str II } { Ī̀ }
+    \__ie_translit_rule:nn { ;i } { í }
+    \__ie_translit_rule:nn { ;I } { Í }
+    \__ie_translit_rule:fn { \c_colon_str i } { ì }
+    \__ie_translit_rule:fn { \c_colon_str I } { Ì }
+    \__ie_translit_rule:nn { "i } { ï }
+    \__ie_translit_rule:nn { "I } { Ï }
+    \__ie_translit_rule:nn { ii } { ī }
+    \__ie_translit_rule:nn { II } { Ī }
+    \__ie_translit_rule:nn { \c_tilde_str i } { ĩ }
+    \__ie_translit_rule:nn { ;uu } { ū́ }
+    \__ie_translit_rule:nn { ;UU } { Ū́ }
+    \__ie_translit_rule:fn { \c_colon_str uu } { ū̀ }
+    \__ie_translit_rule:fn { \c_colon_str UU } { Ū̀ }
+    \__ie_translit_rule:nn { ;u } { ú }
+    \__ie_translit_rule:nn { ;U } { Ú }
+    \__ie_translit_rule:fn { \c_colon_str u } { ù }
+    \__ie_translit_rule:fn { \c_colon_str U } { Ù }
+    \__ie_translit_rule:nn { "u } { ü }
+    \__ie_translit_rule:nn { "U } { Ü }
+    \__ie_translit_rule:nn { uu } { ū }
+    \__ie_translit_rule:nn { UU } { Ū }
+    \__ie_translit_rule:nn { \c_tilde_str u } { ũ }
+    \__ie_translit_rule:nn { ;e } { é }
+    \__ie_translit_rule:nn { ;E } { É }
+    \__ie_translit_rule:fn { \c_colon_str e } { è }
+    \__ie_translit_rule:fn { \c_colon_str E } { È }
+    \__ie_translit_rule:nn { "e } { ë }
+    \__ie_translit_rule:nn { "E } { Ë }
+    \__ie_translit_rule:nn { ,e } { ĕ }
+    \__ie_translit_rule:nn { ;o } { ó }
+    \__ie_translit_rule:nn { ;O } { Ó }
+    \__ie_translit_rule:fn { \c_colon_str o } { ò }
+    \__ie_translit_rule:fn { \c_colon_str O } { Ò }
+    \__ie_translit_rule:nn { "o } { ö }
+    \__ie_translit_rule:nn { "O } { Ö }
+    \__ie_translit_rule:nn { ,o } { ŏ }
+    \__ie_translit_rule:nn { ;..rr } { r̥̄́ }
+    \__ie_translit_rule:nn { ;..RR } { R̥̄́ }
+    \__ie_translit_rule:fn { \c_colon_str ..rr } { r̥̄̀ }
+    \__ie_translit_rule:fn { \c_colon_str ..RR } { R̥̄̀ }
+    \__ie_translit_rule:nn { ..rr } { r̥̄ }
+    \__ie_translit_rule:nn { ..RR } { R̥̄ }
+    \__ie_translit_rule:nn { ;.r } { ŕ̥ }
+    \__ie_translit_rule:nn { ;.R } { Ŕ̥ }
+    \__ie_translit_rule:fn { \c_colon_str .r } { r̥̀ }
+    \__ie_translit_rule:fn { \c_colon_str .R } { R̥̀ }
+    \__ie_translit_rule:nn { .r } { r̥ }
+    \__ie_translit_rule:nn { .R } { R̥ }
+    \__ie_translit_rule:nn { ;..ll } { l̥̄́ }
+    \__ie_translit_rule:nn { ;..LL } { L̥̄́ }
+    \__ie_translit_rule:fn { \c_colon_str ..ll } { l̥̄̀ }
+    \__ie_translit_rule:fn { \c_colon_str ..LL } { L̥̄̀ }
+    \__ie_translit_rule:nn { ..ll } { l̥̄ }
+    \__ie_translit_rule:nn { ..LL } { L̥̄ }
+    \__ie_translit_rule:nn { ;.l } { ĺ̥ }
+    \__ie_translit_rule:nn { ;.L } { Ĺ̥ }
+    \__ie_translit_rule:fn { \c_colon_str .l } { l̥̀ }
+    \__ie_translit_rule:fn { \c_colon_str .L } { L̥̀ }
+    \__ie_translit_rule:nn { .l } { l̥ }
+    \__ie_translit_rule:nn { .L } { L̥ }
+    \__ie_translit_rule:fn { \c_colon_str n } { ṅ }
+    \__ie_translit_rule:fn { \c_colon_str N } { Ṅ }
+    \__ie_translit_rule:nn { ;n } { ñ }
+    \__ie_translit_rule:nn { ;N } { Ñ }
+    \__ie_translit_rule:nn { .t } { ṭ }
+    \__ie_translit_rule:nn { .T } { Ṭ }
+    \__ie_translit_rule:nn { .d } { ḍ }
+    \__ie_translit_rule:nn { .D } { Ḍ }
+    \__ie_translit_rule:nn { ;l } { ḷ }
+    \__ie_translit_rule:nn { ;L } { Ḷ }
+    \__ie_translit_rule:nn { .n } { ṇ }
+    \__ie_translit_rule:nn { .N } { Ṇ }
+    \__ie_translit_rule:nn { ;s } { ś }
+    \__ie_translit_rule:nn { ;S } { Ś }
+    \__ie_translit_rule:nn { .s } { ṣ }
+    \__ie_translit_rule:nn { .S } { Ṣ }
+    \__ie_translit_rule:nn { .h } { ḥ }
+    \__ie_translit_rule:nn { .H } { Ḥ }
+    \__ie_translit_rule:nn { .f } { ḫ }
+    \__ie_translit_rule:nn { .F } { Ḫ }
+    \__ie_translit_rule:nn { .x } { ẖ }
+    \__ie_translit_rule:nn { .X } { H̱ }
+    \__ie_translit_rule:nn { .m } { ṃ }
+    \__ie_translit_rule:nn { .M } { Ṃ }
+    \__ie_translit_rule:fn { \c_colon_str m } { ṁ }
+    \__ie_translit_rule:fn { \c_colon_str m } { Ṁ }
+    \__ie_translit_rule:nn { ;m } { m̐ }
+    \__ie_translit_rule:nn { ;M } { M̐ }
+  }
+
+\NewDocumentCommand \translitSanskrit { m }
+  { \__ie_translit_apply:nn {#1} { \__ie_translit_rules_sanskrit: } }
+
+\ExplSyntaxOff
+
+\endinput

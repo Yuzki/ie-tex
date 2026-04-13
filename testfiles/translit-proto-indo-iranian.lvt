@@ -1,0 +1,33 @@
+\input regression-test.tex
+\documentclass{article}
+\usepackage{translit-proto-indo-iranian}
+
+\ExplSyntaxOn
+\cs_set:Npn \__ie_translit_use: {}
+\NewDocumentCommand \ieTestCase { m m }
+  {
+    \use:c {#1} {#2}
+    \TYPE{RESULT=\tl_to_str:N \l__ie_translit_result_tl}
+  }
+\ExplSyntaxOff
+
+\begin{document}
+\START
+\TEST{PIIR vowels}
+  {
+    \ieTestCase{translitProtoIndoIranian}{;aa/:aa/;.e/.e}
+  }
+\TEST{PIIR liquids}
+  {
+    \ieTestCase{translitProtoIndoIranian}{;..rr/:..rr/..rr/;.l/:.l/.l/.n/.m/:n}
+  }
+\TEST{PIIR affricates}
+  {
+    \ieTestCase{translitProtoIndoIranian}{sh/zh/gh/;ch/;jh/:jh/;j/;c/:j/:c}
+  }
+\TEST{PIIR laryngeals and semivowels}
+  {
+    \ieTestCase{translitProtoIndoIranian}{dh/bh/y/w/h1/h2/h3}
+  }
+\END
+\end{document}

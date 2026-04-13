@@ -1,0 +1,27 @@
+\input regression-test.tex
+\documentclass{article}
+\usepackage{translit-sanskrit}
+\usepackage{translit-proto-indo-european}
+\usepackage{translit-proto-indo-iranian}
+\usepackage{translit-avestan}
+
+\ExplSyntaxOn
+\cs_set:Npn \__ie_translit_use: {}
+\NewDocumentCommand \ieTestCase { m m }
+  {
+    \use:c {#1} {#2}
+    \TYPE{RESULT=\tl_to_str:N \l__ie_translit_result_tl}
+  }
+\ExplSyntaxOff
+
+\begin{document}
+\START
+\TEST{All packages load together}
+  {
+    \ieTestCase{translitSanskrit}{;aa/;..rr/.m}
+    \ieTestCase{translitProtoIndoEuropean}{g'h/gwh/h1}
+    \ieTestCase{translitProtoIndoIranian}{;ch/;jh/h1}
+    \ieTestCase{translitAvestan}{;kh/xw/.n}
+  }
+\END
+\end{document}
