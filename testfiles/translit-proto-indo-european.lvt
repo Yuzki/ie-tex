@@ -25,5 +25,9 @@
   {
     \ieTestCase{translitProtoIndoEuropean}{gwh/gw/kw/dh/bh/y/w/h1/h2/h3}
   }
+\TEST{PIE long syllabic liquids}
+  {
+    \ieTestCase{translitProtoIndoEuropean}{;..rr/:..rr/..rr/;..ll/:..ll/..ll}
+  }
 \END
 \end{document}
