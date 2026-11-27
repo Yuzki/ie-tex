@@ -19,7 +19,7 @@
   }
 \TEST{PIE ordered replacements}
   {
-    \ieTestCase{translitProtoIndoEuropean}{;.n/.n/;.m/.m/g'h/g'/k'}
+    \ieTestCase{translitProtoIndoEuropean}{;.n/.n/;.m/.m/;gh/;g/;k}
   }
 \TEST{PIE laryngeals and semivowels}
   {
