@@ -1,0 +1,45 @@
+\RequirePackage{translit-core}
+
+\ProvidesExplPackage
+  {translit-dravidian}
+  {2026-11-27}
+  {0.1.0}
+  {Dravidian transliteration (Tamil Lexicon / DEDR)}
+
+% Tamil Lexicon / DEDR: ā ī ū ē ō, ṭ ḍ ṇ, ṅ ñ, ḷ ḻ ṟ ṉ; Tulu's enunciative
+% vowels ɯ ɛ; Pengo's ṛ. Replaces the notes' indo.sty and tmltluni.sty (same
+% input, plus ,r ,n ,l for Tamil ṟ ṉ ḻ).
+
+\ExplSyntaxOn
+
+\cs_new_protected:Npn \__ie_translit_rules_dravidian:
+  {
+    \__ie_translit_rule:nn { ,u } { ɯ }
+    \__ie_translit_rule:nn { ,e } { ɛ }
+    \__ie_translit_rule:nn { ,r } { ṟ }
+    \__ie_translit_rule:nn { ,n } { ṉ }
+    \__ie_translit_rule:nn { ,l } { ḻ }
+    \__ie_translit_rule:nn { ;l } { ḷ }
+    \__ie_translit_rule:nn { ;n } { ñ }
+    \__ie_translit_rule:nn { ;s } { ś }
+    \__ie_translit_rule:nn { ;r } { ṛ }
+    \__ie_translit_rule:nn { ;m } { m̐ }
+    \__ie_translit_rule:fn { \c_colon_str n } { ṅ }
+    \__ie_translit_rule:nn { aa } { ā }
+    \__ie_translit_rule:nn { ii } { ī }
+    \__ie_translit_rule:nn { uu } { ū }
+    \__ie_translit_rule:nn { ee } { ē }
+    \__ie_translit_rule:nn { oo } { ō }
+    \__ie_translit_rule:nn { .n } { ṇ }
+    \__ie_translit_rule:nn { .d } { ḍ }
+    \__ie_translit_rule:nn { .t } { ṭ }
+    \__ie_translit_rule:nn { .m } { ṃ }
+    \__ie_translit_rule:nn { .l } { l̥ }
+  }
+
+\NewDocumentCommand \translitDravidian { m }
+  { \__ie_translit_apply:nn {#1} { \__ie_translit_rules_dravidian: } }
+
+\ExplSyntaxOff
+
+\endinput

@@ -2,7 +2,7 @@
 
 Unicode transliteration packages for several Indo-European philology workflows.
 
-This repository currently provides four LaTeX packages:
+This repository currently provides six LaTeX packages:
 
 | Package | Command | Scope |
 | --- | --- | --- |
@@ -10,6 +10,8 @@ This repository currently provides four LaTeX packages:
 | `translit-proto-indo-european.sty` | `\translitProtoIndoEuropean{...}` | Proto-Indo-European transliteration |
 | `translit-proto-indo-iranian.sty` | `\translitProtoIndoIranian{...}` | Proto-Indo-Iranian transliteration |
 | `translit-avestan.sty` | `\translitAvestan{...}` | Avestan transliteration |
+| `translit-armenian.sty` | `\translitArmenian{...}` | Classical Armenian transliteration (Hübschmann–Meillet) |
+| `translit-dravidian.sty` | `\translitDravidian{...}` | Dravidian transliteration (Tamil Lexicon / DEDR; Tulu ɯ ɛ) |
 
 The packages convert ASCII-oriented input conventions into Unicode output. The exact replacement rules are package-specific and are regression-tested in `testfiles/`.
 
@@ -49,6 +51,16 @@ The input syntax is intentionally compact and rule-driven. A few examples:
 - Proto-Indo-European: `g'h`, `gwh`, `h1`, `h2`, `h3`
 - Proto-Indo-Iranian: `;ch`, `;jh`, `:jh`, `sh`, `zh`
 - Avestan: `;kh`, `xw`, `xv`, `.n`, `;sh`
+- Armenian: `ch` (cʻ), `^c` (č), `^ch` (čʻ), `:r` (ṙ), `.e` (ə), `ee` (ē)
+- Dravidian: `,u` (ɯ), `,e` (ɛ), `,r` `,n` `,l` (ṟ ṉ ḻ), `;l` (ḷ), `.t` (ṭ)
+
+Shared grammar (all packages but Sanskrit TF, which is kept as it is): a doubled
+vowel is long; `;` is an acute (on consonants too: ś ń ḱ ǵ ć j́ ź); `:` is a
+grave on vowels and a dot above on consonants (ṅ ṙ); `.` is a dot below (ring
+below for syllabic r l m n in the proto-languages); `,` marks a short or other
+vowel quality (Tulu ɯ ɛ, Avestan å) and other marks below (t̰ ṟ ṉ ḻ); C+`h` is an
+aspirate (Avestan: the fricatives ϑ δ γ x); `^` is a haček (č ǰ); `{}` keeps
+letters apart.
 
 For the authoritative behavior, see the package sources and the regression expectations in `testfiles/*.tlg`.
 
