@@ -29,5 +29,9 @@
   {
     \ieTestCase{translitSanskrit}{:m/:M/.M/;M}
   }
+\TEST{Sanskrit tilde is a TeX tie, not a nasal}
+  {
+    \ieTestCase{translitSanskrit}{\detokenize{~a/~i/~u}}
+  }
 \END
 \end{document}
