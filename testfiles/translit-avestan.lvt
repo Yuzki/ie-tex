@@ -29,5 +29,9 @@
   {
     \ieTestCase{translitAvestan}{;sh/.sh/sh/zh/gh/;kh/kh/xw/xv}
   }
+\TEST{Avestan syllabic r}
+  {
+    \ieTestCase{translitAvestan}{.r/.R/.rtam/vohu.{}raoca}
+  }
 \END
 \end{document}
