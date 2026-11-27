@@ -13,7 +13,7 @@ RESULT=ń̥/n̥/ḿ̥/m̥/g̑ʰ/g̑/k̑
 ============================================================
 TEST 3: PIE laryngeals and semivowels
 ============================================================
-RESULT=gʷʰ/gʷ/kʷ/dʰ/bʰ/i̯/u̯/h{\rm \textsubscript {1}}/h{\rm \textsubscript {2}}/h{\rm \textsubscript {3}}
+RESULT=gʷʰ/gʷ/kʷ/dʰ/bʰ/i̯/u̯/h₁/h₂/h₃
 ============================================================
 ============================================================
 TEST 4: PIE long syllabic liquids
