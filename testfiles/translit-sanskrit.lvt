@@ -25,5 +25,9 @@
   {
     \ieTestCase{translitSanskrit}{;n/:n/.t/.d/;s/.s/.h/.m/:m/;m}
   }
+\TEST{Sanskrit capital anusvara}
+  {
+    \ieTestCase{translitSanskrit}{:m/:M/.M/;M}
+  }
 \END
 \end{document}
