@@ -23,7 +23,7 @@
   }
 \TEST{PIIR affricates}
   {
-    \ieTestCase{translitProtoIndoIranian}{sh/zh/gh/;ch/;jh/:jh/;j/;c/:j/:c}
+    \ieTestCase{translitProtoIndoIranian}{sh/zh/gh/^ch/^jh/^c/^j/;jh/;c/;j/;z}
   }
 \TEST{PIIR laryngeals and semivowels}
   {

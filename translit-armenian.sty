@@ -1,0 +1,51 @@
+\RequirePackage{translit-core}
+
+\ProvidesExplPackage
+  {translit-armenian}
+  {2026-11-27}
+  {0.1.0}
+  {Classical Armenian transliteration (Hübschmann–Meillet)}
+
+% Hübschmann–Meillet(–Benveniste): aspirates with ʻ (U+02BB), ṙ, ē, ō, ə.
+% Input as in the other packages: C+h aspirate, ^ haček (^c č, ^j ǰ, ^ch čʻ),
+% sh zh š ž, :r ṙ (dot above), .e ə, doubled vowel long. ł is LaTeX's \l{}.
+% ^ keeps catcode 7 under \ExplSyntaxOn, as in the document.
+
+\ExplSyntaxOn
+
+\cs_new_protected:Npn \__ie_translit_rules_armenian:
+  {
+    \__ie_translit_rule:nn { ^ch } { čʻ }
+    \__ie_translit_rule:nn { ^Ch } { Čʻ }
+    \__ie_translit_rule:nn { ^c } { č }
+    \__ie_translit_rule:nn { ^C } { Č }
+    \__ie_translit_rule:nn { ^j } { ǰ }
+    \__ie_translit_rule:nn { ^J } { J̌ }
+    \__ie_translit_rule:nn { ch } { cʻ }
+    \__ie_translit_rule:nn { Ch } { Cʻ }
+    \__ie_translit_rule:nn { kh } { kʻ }
+    \__ie_translit_rule:nn { Kh } { Kʻ }
+    \__ie_translit_rule:nn { ph } { pʻ }
+    \__ie_translit_rule:nn { Ph } { Pʻ }
+    \__ie_translit_rule:nn { th } { tʻ }
+    \__ie_translit_rule:nn { Th } { Tʻ }
+    \__ie_translit_rule:nn { sh } { š }
+    \__ie_translit_rule:nn { Sh } { Š }
+    \__ie_translit_rule:nn { zh } { ž }
+    \__ie_translit_rule:nn { Zh } { Ž }
+    \__ie_translit_rule:fn { \c_colon_str r } { ṙ }
+    \__ie_translit_rule:fn { \c_colon_str R } { Ṙ }
+    \__ie_translit_rule:nn { .e } { ə }
+    \__ie_translit_rule:nn { .E } { Ə }
+    \__ie_translit_rule:nn { ee } { ē }
+    \__ie_translit_rule:nn { EE } { Ē }
+    \__ie_translit_rule:nn { oo } { ō }
+    \__ie_translit_rule:nn { OO } { Ō }
+  }
+
+\NewDocumentCommand \translitArmenian { m }
+  { \__ie_translit_apply:nn {#1} { \__ie_translit_rules_armenian: } }
+
+\ExplSyntaxOff
+
+\endinput

@@ -1,0 +1,29 @@
+\input regression-test.tex
+\documentclass{article}
+\usepackage{translit-armenian}
+
+\ExplSyntaxOn
+\cs_set:Npn \__ie_translit_use: {}
+\NewDocumentCommand \ieTestCase { m m }
+  {
+    \use:c {#1} {#2}
+    \TYPE{RESULT=\tl_to_str:N \l__ie_translit_result_tl}
+  }
+\ExplSyntaxOff
+
+\begin{document}
+\START
+\TEST{Armenian aspirates and hacek}
+  {
+    \ieTestCase{translitArmenian}{^ch/^c/^j/ch/kh/ph/th/Ch/Kh/Ph/Th/^Ch/^C/^J}
+  }
+\TEST{Armenian sibilants, r and vowels}
+  {
+    \ieTestCase{translitArmenian}{sh/zh/Sh/Zh/:r/:R/.e/.E/ee/EE/oo/OO}
+  }
+\TEST{Armenian words}
+  {
+    \ieTestCase{translitArmenian}{ke^ch/ach/asee/a:rnel/c{}h}
+  }
+\END
+\end{document}

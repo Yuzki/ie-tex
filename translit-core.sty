@@ -28,7 +28,10 @@
 \cs_new_protected:Npn \__ie_translit_rule:nn #1 #2
   { \tl_replace_all:Nnn \l__ie_translit_result_tl {#1} {#2} }
 
-\cs_generate_variant:Nn \__ie_translit_rule:nn { fn }
+% `f` expands a leading \c_colon_str (and other constants) only up to the
+% first unexpandable token; `e` expands every constant in the input, e.g.
+% { ; \c_colon_str n }.
+\cs_generate_variant:Nn \__ie_translit_rule:nn { fn , en }
 
 \ExplSyntaxOff
 

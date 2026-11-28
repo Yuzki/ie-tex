@@ -1,0 +1,29 @@
+\input regression-test.tex
+\documentclass{article}
+\usepackage{translit-dravidian}
+
+\ExplSyntaxOn
+\cs_set:Npn \__ie_translit_use: {}
+\NewDocumentCommand \ieTestCase { m m }
+  {
+    \use:c {#1} {#2}
+    \TYPE{RESULT=\tl_to_str:N \l__ie_translit_result_tl}
+  }
+\ExplSyntaxOff
+
+\begin{document}
+\START
+\TEST{Dravidian vowels}
+  {
+    \ieTestCase{translitDravidian}{aa/ii/uu/ee/oo/,u/,e}
+  }
+\TEST{Dravidian consonants}
+  {
+    \ieTestCase{translitDravidian}{.t/.d/.n/.m/.l/:n/;n/;l/;s/;r/;m/,r/,n/,l}
+  }
+\TEST{Dravidian words}
+  {
+    \ieTestCase{translitDravidian}{pa.n.d,ut,u/ta,niir/ma,lai}
+  }
+\END
+\end{document}

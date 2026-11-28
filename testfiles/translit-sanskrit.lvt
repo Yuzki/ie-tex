@@ -25,5 +25,13 @@
   {
     \ieTestCase{translitSanskrit}{;n/:n/.t/.d/;s/.s/.h/.m/:m/;m}
   }
+\TEST{Sanskrit capital anusvara}
+  {
+    \ieTestCase{translitSanskrit}{:m/:M/.M/;M}
+  }
+\TEST{Sanskrit tilde is a TeX tie, not a nasal}
+  {
+    \ieTestCase{translitSanskrit}{~a/~i/~u}
+  }
 \END
 \end{document}

@@ -19,11 +19,15 @@
   }
 \TEST{PIE ordered replacements}
   {
-    \ieTestCase{translitProtoIndoEuropean}{;.n/.n/;.m/.m/g'h/g'/k'}
+    \ieTestCase{translitProtoIndoEuropean}{;.n/.n/;.m/.m/;gh/;g/;k}
   }
 \TEST{PIE laryngeals and semivowels}
   {
     \ieTestCase{translitProtoIndoEuropean}{gwh/gw/kw/dh/bh/y/w/h1/h2/h3}
+  }
+\TEST{PIE long syllabic liquids}
+  {
+    \ieTestCase{translitProtoIndoEuropean}{;..rr/:..rr/..rr/;..ll/:..ll/..ll}
   }
 \END
 \end{document}

@@ -15,7 +15,7 @@
 \START
 \TEST{Avestan vowels}
   {
-    \ieTestCase{translitAvestan}{;AA/:AA/,,aa/.a/,a/..ee/.e}
+    \ieTestCase{translitAvestan}{;AA/:AA/,,aa/,aa/.a/,a/..ee/.e}
   }
 \TEST{Avestan long vowels}
   {
@@ -23,11 +23,15 @@
   }
 \TEST{Avestan consonants}
   {
-    \ieTestCase{translitAvestan}{;:n/:nw/:n/.n/;n/;c/;j/,t/.t/th/dh/bh}
+    \ieTestCase{translitAvestan}{;:n/:nv/:n/.n/;n/c/j/,t/.t/th/dh/bh}
   }
 \TEST{Avestan fricatives}
   {
     \ieTestCase{translitAvestan}{;sh/.sh/sh/zh/gh/;kh/kh/xw/xv}
+  }
+\TEST{Avestan syllabic r}
+  {
+    \ieTestCase{translitAvestan}{.r/.R/.rtam/vohu.{}raoca}
   }
 \END
 \end{document}
