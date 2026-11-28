@@ -31,7 +31,7 @@
   }
 \TEST{Sanskrit tilde is a TeX tie, not a nasal}
   {
-    \ieTestCase{translitSanskrit}{\detokenize{~a/~i/~u}}
+    \ieTestCase{translitSanskrit}{~a/~i/~u}
   }
 \END
 \end{document}
