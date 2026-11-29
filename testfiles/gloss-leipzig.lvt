@@ -1,0 +1,38 @@
+\input regression-test.tex
+\documentclass{article}
+\usepackage{gloss-leipzig}
+
+\ExplSyntaxOn
+\NewDocumentCommand \ieTestCase { m }
+  {
+    \ie_leipzig_set:n {#1}
+    \TYPE{RESULT=\tl_to_str:N \l__ie_leipzig_out_tl}
+  }
+\ExplSyntaxOff
+
+\begin{document}
+\START
+\TEST{Case, number and gender}
+  {
+    \ieTestCase{N.sg.m}
+    \ieTestCase{NAc.pl.n}
+    \ieTestCase{AcDG.sg}
+    \ieTestCase{I/Ab.du.mfn}
+    \ieTestCase{AcDG.sg.P2.encl}
+  }
+\TEST{Verbs}
+  {
+    \ieTestCase{Pres.3sg.Act}
+    \ieTestCase{rtAor.Inj.2pl.Mid}
+    \ieTestCase{N.sg.m.Pf.Act.Pt.Comp}
+  }
+\TEST{Unknown words, notes and groups are kept}
+  {
+    \ieTestCase{Xyz.sg (+D.)?}
+    \ieTestCase{\skti{i.s}Aor.3sg.Mid}
+    \ieTestCase{Inf.II}
+    \ieTestCase{Impf.3sg.A}
+    \ieTestCase{\=A}
+  }
+\END
+\end{document}

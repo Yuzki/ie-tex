@@ -2,7 +2,7 @@
 
 Unicode transliteration packages for several Indo-European philology workflows.
 
-This repository currently provides six LaTeX packages:
+This repository currently provides seven LaTeX packages:
 
 | Package | Command | Scope |
 | --- | --- | --- |
@@ -12,6 +12,7 @@ This repository currently provides six LaTeX packages:
 | `translit-avestan.sty` | `\translitAvestan{...}` | Avestan transliteration |
 | `translit-armenian.sty` | `\translitArmenian{...}` | Classical Armenian transliteration (Hübschmann–Meillet) |
 | `translit-dravidian.sty` | `\translitDravidian{...}` | Dravidian transliteration (Tamil Lexicon / DEDR; Tulu ɯ ɛ) |
+| `gloss-leipzig.sty` | `\leipzig{...}` | Grammatical abbreviations in gloss lines, shown as Leipzig-style small-capital labels |
 
 The packages convert ASCII-oriented input conventions into Unicode output. The exact replacement rules are package-specific and are regression-tested in `testfiles/`.
 
@@ -63,6 +64,31 @@ aspirate (Avestan: the fricatives ϑ δ γ x); `^` is a haček (č ǰ); `{}` kee
 letters apart.
 
 For the authoritative behavior, see the package sources and the regression expectations in `testfiles/*.tlg`.
+
+## Leipzig-style grammatical labels
+
+`gloss-leipzig.sty` provides `\leipzig{<gram>}` for the grammatical line of a
+gloss. The input keeps the short abbreviations used in the notes
+(`N.sg.m`, `Pres.3sg.Act`, `NAc.pl.n`); the output follows the Leipzig
+Glossing Rules in small capitals (nom.sg.m, prs.3sg.act, nom/acc.pl.n).
+
+- Words (runs of letters at the top level) found in the package's table are
+  replaced by their labels. Digits, punctuation, spaces, unknown words and
+  braced groups or macros (`\skti{...}`, `(+D.)`) are kept as typed.
+- Labels follow the Leipzig standard list where it has one (nom acc gen dat
+  loc abl voc ins sg du pl m f n prs pst fut prf imp sbjv ind inf ptcp cvb
+  pass caus neg dem rel ...) and otherwise labels customary in Indo-European
+  studies (act mid aor impf opt inj prec gdv des int ...).
+- Syncretic forms written together become slash-joined labels
+  (`NAc` → nom/acc, `AcDG` → acc/dat/gen).
+- Labels are set with `\leipzigfont`: real small capitals, or capitals at
+  80% size when the current fontspec font has no small capitals. Redefine
+  `\leipzigfont` to change this.
+
+```tex
+\usepackage{gloss-leipzig}
+\newcommand{\gl}[4]{... \leipzig{#3} ...}
+```
 
 ## Testing
 

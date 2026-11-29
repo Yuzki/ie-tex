@@ -1,0 +1,27 @@
+This is a generated file for the l3build validation system.
+Don't change this file in any respect.
+============================================================
+TEST 1: Case, number and gender
+============================================================
+RESULT=\leipzigfont {nom}.\leipzigfont {sg}.\leipzigfont {m}
+RESULT=\leipzigfont {nom/acc}.\leipzigfont {pl}.\leipzigfont {n}
+RESULT=\leipzigfont {acc/dat/gen}.\leipzigfont {sg}
+RESULT=\leipzigfont {ins}/\leipzigfont {abl}.\leipzigfont {du}.\leipzigfont {m/f/n}
+RESULT=\leipzigfont {acc/dat/gen}.\leipzigfont {sg}.P2.\leipzigfont {encl}
+============================================================
+============================================================
+TEST 2: Verbs
+============================================================
+RESULT=\leipzigfont {prs}.3\leipzigfont {sg}.\leipzigfont {act}
+RESULT=\leipzigfont {root.aor}.\leipzigfont {inj}.2\leipzigfont {pl}.\leipzigfont {mid}
+RESULT=\leipzigfont {nom}.\leipzigfont {sg}.\leipzigfont {m}.\leipzigfont {prf}.\leipzigfont {act}.\leipzigfont {ptcp}.\leipzigfont {cmpr}
+============================================================
+============================================================
+TEST 3: Unknown words, notes and groups are kept
+============================================================
+RESULT=Xyz.\leipzigfont {sg} (+\leipzigfont {dat}.)?
+RESULT=\skti {i.s}\leipzigfont {aor}.3\leipzigfont {sg}.\leipzigfont {mid}
+RESULT=\leipzigfont {inf}.II
+RESULT=\leipzigfont {impf}.3\leipzigfont {sg}.\leipzigfont {act}
+RESULT=\=A
+============================================================

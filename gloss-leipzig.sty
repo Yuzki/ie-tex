@@ -1,0 +1,336 @@
+\RequirePackage{expl3}
+\RequirePackage{xparse}
+
+\ProvidesExplPackage
+  {gloss-leipzig}
+  {2026-11-29}
+  {0.1.0}
+  {Grammatical abbreviations shown in the style of the Leipzig Glossing Rules}
+
+% \leipzig{<gram>} prints a gram field written with the notes' short
+% abbreviations (N.sg.m, Pres.3sg.Act, NAc.pl.n ...) as Leipzig-style labels
+% in small capitals (nom.sg.m, prs.3sg.act, nom/acc.pl.n ...).
+%
+% The gram text is split into words: a word is a run of letters (catcode 11)
+% at the top level. A word found in the table below is replaced by its label;
+% every other token (digits, punctuation, spaces, unknown words, control
+% sequences and braced groups such as \arm{...} or \skti{...}) is kept as
+% typed. The labels are written in lower case and set with \leipzigfont,
+% which uses real small capitals (\textsc) and falls back to upper case at
+% 80% size when the current fontspec font has no small capitals.
+%
+% The table is also read by the note repository's browser tool, which
+% generates its own copy from this file, so keep one entry per line in the
+% form  \__ie_leipzig_entry:nn {<abbreviation>} {<label>}.
+
+\ExplSyntaxOn
+
+\prop_new:N \g__ie_leipzig_prop
+\tl_new:N \l__ie_leipzig_rest_tl
+\tl_new:N \l__ie_leipzig_word_tl
+\tl_new:N \l__ie_leipzig_out_tl
+\tl_new:N \l__ie_leipzig_head_tl
+\tl_new:N \l__ie_leipzig_label_tl
+
+\cs_new_protected:Npn \__ie_leipzig_entry:nn #1 #2
+  { \prop_gput:Nnn \g__ie_leipzig_prop {#1} {#2} }
+
+% ---- the table -------------------------------------------------------
+% Leipzig standard labels where they exist (nom acc gen dat loc abl voc ins
+% obl sg du pl m f n prs pst fut prf imp sbjv cond proh ind inf ptcp cvb pass
+% caus neg dem rel poss refl adj adv incl); otherwise labels customary in
+% Indo-European studies (act mid aor impf opt inj prec gdv des int ...).
+
+% case
+\__ie_leipzig_entry:nn {N} {nom}
+\__ie_leipzig_entry:nn {nom} {nom}
+\__ie_leipzig_entry:nn {Ac} {acc}
+\__ie_leipzig_entry:nn {AC} {acc}
+\__ie_leipzig_entry:nn {acc} {acc}
+\__ie_leipzig_entry:nn {G} {gen}
+\__ie_leipzig_entry:nn {gen} {gen}
+\__ie_leipzig_entry:nn {I} {ins}
+\__ie_leipzig_entry:nn {inst} {ins}
+\__ie_leipzig_entry:nn {D} {dat}
+\__ie_leipzig_entry:nn {dat} {dat}
+\__ie_leipzig_entry:nn {L} {loc}
+\__ie_leipzig_entry:nn {loc} {loc}
+\__ie_leipzig_entry:nn {Ab} {abl}
+\__ie_leipzig_entry:nn {abl} {abl}
+\__ie_leipzig_entry:nn {V} {voc}
+\__ie_leipzig_entry:nn {Ob} {obl}
+\__ie_leipzig_entry:nn {Obl} {obl}
+\__ie_leipzig_entry:nn {Soc} {soc}
+% syncretic case forms written together
+\__ie_leipzig_entry:nn {NAc} {nom/acc}
+\__ie_leipzig_entry:nn {Nac} {nom/acc}
+\__ie_leipzig_entry:nn {nac} {nom/acc}
+\__ie_leipzig_entry:nn {NA} {nom/acc}
+\__ie_leipzig_entry:nn {NAcI} {nom/acc/ins}
+\__ie_leipzig_entry:nn {NAcV} {nom/acc/voc}
+\__ie_leipzig_entry:nn {AcDG} {acc/dat/gen}
+\__ie_leipzig_entry:nn {ADG} {acc/dat/gen}
+\__ie_leipzig_entry:nn {AcD} {acc/dat}
+\__ie_leipzig_entry:nn {AcI} {acc/ins}
+\__ie_leipzig_entry:nn {AcAbG} {acc/abl/gen}
+\__ie_leipzig_entry:nn {DG} {dat/gen}
+\__ie_leipzig_entry:nn {DGL} {dat/gen/loc}
+\__ie_leipzig_entry:nn {DL} {dat/loc}
+\__ie_leipzig_entry:nn {DAb} {dat/abl}
+\__ie_leipzig_entry:nn {DAbG} {dat/abl/gen}
+\__ie_leipzig_entry:nn {AbD} {abl/dat}
+\__ie_leipzig_entry:nn {AbG} {abl/gen}
+\__ie_leipzig_entry:nn {GAb} {gen/abl}
+\__ie_leipzig_entry:nn {GL} {gen/loc}
+\__ie_leipzig_entry:nn {GDL} {gen/dat/loc}
+\__ie_leipzig_entry:nn {GDAb} {gen/dat/abl}
+\__ie_leipzig_entry:nn {ID} {ins/dat}
+\__ie_leipzig_entry:nn {IDAb} {ins/dat/abl}
+\__ie_leipzig_entry:nn {IGAb} {ins/gen/abl}
+% number
+\__ie_leipzig_entry:nn {sg} {sg}
+\__ie_leipzig_entry:nn {s} {sg}
+\__ie_leipzig_entry:nn {du} {du}
+\__ie_leipzig_entry:nn {pl} {pl}
+\__ie_leipzig_entry:nn {sgpl} {sg/pl}
+\__ie_leipzig_entry:nn {sgf} {sg.f}
+\__ie_leipzig_entry:nn {sgmfn} {sg.m/f/n}
+% gender
+\__ie_leipzig_entry:nn {m} {m}
+\__ie_leipzig_entry:nn {gm} {m}
+\__ie_leipzig_entry:nn {f} {f}
+\__ie_leipzig_entry:nn {n} {n}
+\__ie_leipzig_entry:nn {gn} {n}
+\__ie_leipzig_entry:nn {neu} {n}
+\__ie_leipzig_entry:nn {nt} {n}
+\__ie_leipzig_entry:nn {mn} {m/n}
+\__ie_leipzig_entry:nn {nm} {n/m}
+\__ie_leipzig_entry:nn {mf} {m/f}
+\__ie_leipzig_entry:nn {fn} {f/n}
+\__ie_leipzig_entry:nn {nf} {n/f}
+\__ie_leipzig_entry:nn {mfn} {m/f/n}
+\__ie_leipzig_entry:nn {mnf} {m/n/f}
+% voice
+\__ie_leipzig_entry:nn {Act} {act}
+\__ie_leipzig_entry:nn {act} {act}
+\__ie_leipzig_entry:nn {A} {act}
+\__ie_leipzig_entry:nn {Mid} {mid}
+\__ie_leipzig_entry:nn {mid} {mid}
+\__ie_leipzig_entry:nn {Med} {mid}
+\__ie_leipzig_entry:nn {Pass} {pass}
+\__ie_leipzig_entry:nn {pass} {pass}
+\__ie_leipzig_entry:nn {mp} {mpass}
+\__ie_leipzig_entry:nn {Dep} {dep}
+\__ie_leipzig_entry:nn {dep} {dep}
+% tense, aspect, mood
+\__ie_leipzig_entry:nn {Prs} {prs}
+\__ie_leipzig_entry:nn {PRs} {prs}
+\__ie_leipzig_entry:nn {Pres} {prs}
+\__ie_leipzig_entry:nn {pres} {prs}
+\__ie_leipzig_entry:nn {prs} {prs}
+\__ie_leipzig_entry:nn {Pra} {prs}
+\__ie_leipzig_entry:nn {Impf} {impf}
+\__ie_leipzig_entry:nn {impf} {impf}
+\__ie_leipzig_entry:nn {Ipmf} {impf}
+\__ie_leipzig_entry:nn {Aor} {aor}
+\__ie_leipzig_entry:nn {aor} {aor}
+\__ie_leipzig_entry:nn {Ao} {aor}
+\__ie_leipzig_entry:nn {Aot} {aor}
+\__ie_leipzig_entry:nn {Pf} {prf}
+\__ie_leipzig_entry:nn {Plupf} {plpf}
+\__ie_leipzig_entry:nn {Fut} {fut}
+\__ie_leipzig_entry:nn {Pst} {pst}
+\__ie_leipzig_entry:nn {Ind} {ind}
+\__ie_leipzig_entry:nn {ind} {ind}
+\__ie_leipzig_entry:nn {Sbj} {sbjv}
+\__ie_leipzig_entry:nn {sbj} {sbjv}
+\__ie_leipzig_entry:nn {Opt} {opt}
+\__ie_leipzig_entry:nn {Inj} {inj}
+\__ie_leipzig_entry:nn {Ipv} {imp}
+\__ie_leipzig_entry:nn {ipv} {imp}
+\__ie_leipzig_entry:nn {Impv} {imp}
+\__ie_leipzig_entry:nn {Iptv} {imp}
+\__ie_leipzig_entry:nn {Imv} {imp}
+\__ie_leipzig_entry:nn {Prec} {prec}
+\__ie_leipzig_entry:nn {Prc} {prec}
+\__ie_leipzig_entry:nn {Cond} {cond}
+\__ie_leipzig_entry:nn {Proh} {proh}
+% aorist and imperative types
+\__ie_leipzig_entry:nn {rtAor} {root.aor}
+\__ie_leipzig_entry:nn {rtAo} {root.aor}
+\__ie_leipzig_entry:nn {redAor} {red.aor}
+\__ie_leipzig_entry:nn {rdpAor} {red.aor}
+\__ie_leipzig_entry:nn {sAor} {s.aor}
+\__ie_leipzig_entry:nn {aAor} {a.aor}
+\__ie_leipzig_entry:nn {mpAor} {mpass.aor}
+\__ie_leipzig_entry:nn {MPAor} {mpass.aor}
+\__ie_leipzig_entry:nn {medpassAor} {mpass.aor}
+\__ie_leipzig_entry:nn {passiveAor} {pass.aor}
+\__ie_leipzig_entry:nn {siIpv} {si.imp}
+\__ie_leipzig_entry:nn {iImpv} {i.imp}
+\__ie_leipzig_entry:nn {PrsIpv} {prs.imp}
+% non-finite forms
+\__ie_leipzig_entry:nn {Inf} {inf}
+\__ie_leipzig_entry:nn {inf} {inf}
+\__ie_leipzig_entry:nn {Pt} {ptcp}
+\__ie_leipzig_entry:nn {pt} {ptcp}
+\__ie_leipzig_entry:nn {ptc} {ptcp}
+\__ie_leipzig_entry:nn {Abs} {cvb}
+\__ie_leipzig_entry:nn {Ger} {cvb}
+\__ie_leipzig_entry:nn {Gd} {cvb}
+\__ie_leipzig_entry:nn {Grd} {gdv}
+\__ie_leipzig_entry:nn {Grdv} {gdv}
+\__ie_leipzig_entry:nn {Gdv} {gdv}
+\__ie_leipzig_entry:nn {Grv} {gdv}
+\__ie_leipzig_entry:nn {Gerundive} {gdv}
+\__ie_leipzig_entry:nn {VbAdj} {vadj}
+% derived stems
+\__ie_leipzig_entry:nn {Cs} {caus}
+\__ie_leipzig_entry:nn {Caus} {caus}
+\__ie_leipzig_entry:nn {Des} {des}
+\__ie_leipzig_entry:nn {Desid} {des}
+\__ie_leipzig_entry:nn {Int} {int}
+\__ie_leipzig_entry:nn {Intens} {int}
+\__ie_leipzig_entry:nn {Freq} {freq}
+\__ie_leipzig_entry:nn {Periphr} {periph}
+% word classes
+\__ie_leipzig_entry:nn {Adv} {adv}
+\__ie_leipzig_entry:nn {ADv} {adv}
+\__ie_leipzig_entry:nn {Adj} {adj}
+\__ie_leipzig_entry:nn {adj} {adj}
+\__ie_leipzig_entry:nn {Conj} {conj}
+\__ie_leipzig_entry:nn {Neg} {neg}
+\__ie_leipzig_entry:nn {Dem} {dem}
+\__ie_leipzig_entry:nn {dem} {dem}
+\__ie_leipzig_entry:nn {Rel} {rel}
+\__ie_leipzig_entry:nn {Interr} {interr}
+\__ie_leipzig_entry:nn {Intrr} {interr}
+\__ie_leipzig_entry:nn {Intr} {interr}
+\__ie_leipzig_entry:nn {Pers} {pers}
+\__ie_leipzig_entry:nn {Prn} {pron}
+\__ie_leipzig_entry:nn {Poss} {poss}
+\__ie_leipzig_entry:nn {Refl} {refl}
+\__ie_leipzig_entry:nn {Ref} {refl}
+\__ie_leipzig_entry:nn {ref} {refl}
+\__ie_leipzig_entry:nn {Num} {num}
+\__ie_leipzig_entry:nn {Prep} {prep}
+\__ie_leipzig_entry:nn {Postp} {postp}
+\__ie_leipzig_entry:nn {Postposition} {postp}
+\__ie_leipzig_entry:nn {Prev} {pvb}
+\__ie_leipzig_entry:nn {Prv} {pvb}
+\__ie_leipzig_entry:nn {Indecl} {indecl}
+\__ie_leipzig_entry:nn {indecl} {indecl}
+\__ie_leipzig_entry:nn {Intj} {intj}
+\__ie_leipzig_entry:nn {Interj} {intj}
+\__ie_leipzig_entry:nn {ptcl} {ptcl}
+\__ie_leipzig_entry:nn {encl} {encl}
+\__ie_leipzig_entry:nn {enc} {encl}
+\__ie_leipzig_entry:nn {ecnl} {encl}
+\__ie_leipzig_entry:nn {emph} {emph}
+\__ie_leipzig_entry:nn {Comp} {cmpr}
+\__ie_leipzig_entry:nn {Supl} {sprl}
+\__ie_leipzig_entry:nn {Incl} {incl}
+\__ie_leipzig_entry:nn {incl} {incl}
+\__ie_leipzig_entry:nn {hon} {hon}
+% ---- end of the table ------------------------------------------------
+
+% How a label is set. Redefine \leipzigfont to change it.
+\cs_new_protected:Npn \__ie_leipzig_font:n #1
+  {
+    \cs_if_exist:NTF \fontspec_if_small_caps:TF
+      {
+        \fontspec_if_small_caps:TF
+          { \textsc {#1} }
+          { \__ie_leipzig_fake_sc:n {#1} }
+      }
+      { \textsc {#1} }
+  }
+\cs_new_protected:Npn \__ie_leipzig_fake_sc:n #1
+  {
+    \group_begin:
+      \fontsize { \fp_eval:n { 0.8 * \use:c { f@size } } } { \baselineskip }
+      \selectfont
+      \text_uppercase:n {#1}
+    \group_end:
+  }
+\NewDocumentCommand \leipzigfont { m } { \__ie_leipzig_font:n {#1} }
+
+\bool_new:N \l__ie_leipzig_keep_bool
+\cs_new_protected:Npn \__ie_leipzig_flush:
+  {
+    \tl_if_empty:NF \l__ie_leipzig_word_tl
+      {
+        \bool_if:NTF \l__ie_leipzig_keep_bool
+          { \tl_put_right:NV \l__ie_leipzig_out_tl \l__ie_leipzig_word_tl }
+          {
+        \prop_get:NVNTF \g__ie_leipzig_prop \l__ie_leipzig_word_tl
+          \l__ie_leipzig_label_tl
+          {
+            \tl_put_right:Nx \l__ie_leipzig_out_tl
+              { \exp_not:N \leipzigfont { \exp_not:V \l__ie_leipzig_label_tl } }
+          }
+          { \tl_put_right:NV \l__ie_leipzig_out_tl \l__ie_leipzig_word_tl }
+          }
+        \tl_clear:N \l__ie_leipzig_word_tl
+      }
+    \bool_set_false:N \l__ie_leipzig_keep_bool
+  }
+
+\cs_new_protected:Npn \__ie_leipzig_step:
+  {
+    \tl_if_empty:NTF \l__ie_leipzig_rest_tl
+      { \__ie_leipzig_flush: }
+      {
+        \tl_if_head_is_space:VTF \l__ie_leipzig_rest_tl
+          {
+            \__ie_leipzig_flush:
+            \tl_put_right:Nn \l__ie_leipzig_out_tl { ~ }
+            \regex_replace_once:nnN { \A \s } { } \l__ie_leipzig_rest_tl
+          }
+          {
+            \tl_if_head_is_group:VTF \l__ie_leipzig_rest_tl
+              {
+                \__ie_leipzig_flush:
+                \tl_put_right:Nx \l__ie_leipzig_out_tl
+                  { { \tl_head:N \l__ie_leipzig_rest_tl } }
+              }
+              {
+                \tl_set:Nx \l__ie_leipzig_head_tl
+                  { \tl_head:N \l__ie_leipzig_rest_tl }
+                \exp_last_unbraced:NV \token_if_letter:NTF \l__ie_leipzig_head_tl
+                  { \tl_put_right:NV \l__ie_leipzig_word_tl \l__ie_leipzig_head_tl }
+                  {
+                    \__ie_leipzig_flush:
+                    \tl_put_right:NV \l__ie_leipzig_out_tl \l__ie_leipzig_head_tl
+                    % The letters right after a macro are its argument
+                    % (\=A, \'e): keep them as typed.
+                    \exp_last_unbraced:NV \token_if_cs:NT \l__ie_leipzig_head_tl
+                      { \bool_set_true:N \l__ie_leipzig_keep_bool }
+                  }
+              }
+            \tl_set:Nx \l__ie_leipzig_rest_tl { \tl_tail:N \l__ie_leipzig_rest_tl }
+          }
+        \__ie_leipzig_step:
+      }
+  }
+\prg_generate_conditional_variant:Nnn \tl_if_head_is_space:n { V } { TF }
+\prg_generate_conditional_variant:Nnn \tl_if_head_is_group:n { V } { TF }
+
+% Builds the result in \l__ie_leipzig_out_tl (tests read it) and prints it.
+\cs_new_protected:Npn \ie_leipzig_set:n #1
+  {
+    \tl_clear:N \l__ie_leipzig_out_tl
+    \tl_clear:N \l__ie_leipzig_word_tl
+    \bool_set_false:N \l__ie_leipzig_keep_bool
+    \tl_set:Nn \l__ie_leipzig_rest_tl {#1}
+    \__ie_leipzig_step:
+  }
+\NewDocumentCommand \leipzig { m }
+  {
+    \ie_leipzig_set:n {#1}
+    \tl_use:N \l__ie_leipzig_out_tl
+  }
+
+\ExplSyntaxOff
+
+\endinput
