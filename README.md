@@ -53,7 +53,7 @@ The input syntax is intentionally compact and rule-driven. A few examples:
 - Proto-Indo-Iranian: `;ch`, `;jh`, `:jh`, `sh`, `zh`
 - Avestan: `;kh`, `xw`, `xv`, `.n`, `;sh`
 - Armenian: `ch` (cʻ), `^c` (č), `^ch` (čʻ), `:r` (ṙ), `.e` (ə), `ee` (ē)
-- Dravidian: `,u` (ɯ), `,e` (ɛ), `,r` `,n` `,l` (ṟ ṉ ḻ), `;l` (ḷ), `.t` (ṭ)
+- Dravidian: `,u` (ɯ), `,e` (ɛ), `,r` `,n` `,l` (ṟ ṉ ḻ), `;l` (ḷ), `;n` `;N` (ñ Ñ), `.t` (ṭ)
 
 Shared grammar (all packages but Sanskrit TF, which is kept as it is): a doubled
 vowel is long; `;` is an acute (on consonants too: ś ń ḱ ǵ ć j́ ź); `:` is a

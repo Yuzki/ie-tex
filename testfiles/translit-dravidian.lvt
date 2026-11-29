@@ -24,6 +24,7 @@
 \TEST{Dravidian words}
   {
     \ieTestCase{translitDravidian}{pa.n.d,ut,u/ta,niir/ma,lai}
+    \ieTestCase{translitDravidian}{;Naa.nam/;naa.nam}
   }
 \END
 \end{document}
