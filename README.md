@@ -78,7 +78,7 @@ Glossing Rules in small capitals (nom.sg.m, prs.3sg.act, nom/acc.pl.n).
 - Labels follow the Leipzig standard list where it has one (nom acc gen dat
   loc abl voc ins sg du pl m f n prs pst fut prf imp sbjv ind inf ptcp cvb
   pass caus neg dem rel ...) and otherwise labels customary in Indo-European
-  studies (act mid aor ipf opt inj prec gdv des int ...).
+  studies (act mid aor impf opt inj prec gdv des int ...).
 - Syncretic forms written together become slash-joined labels
   (`NAc` → nom/acc, `AcDG` → acc/dat/gen).
 - Labels are set with `\leipzigfont`: real small capitals, or capitals at

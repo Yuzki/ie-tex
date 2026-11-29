@@ -31,6 +31,8 @@
     \ieTestCase{Xyz.sg (+D.)?}
     \ieTestCase{\skti{i.s}Aor.3sg.Mid}
     \ieTestCase{Inf.II}
+    \ieTestCase{Impf.3sg.A}
+    \ieTestCase{\=A}
   }
 \END
 \end{document}

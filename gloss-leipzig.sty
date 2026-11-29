@@ -39,7 +39,7 @@
 % Leipzig standard labels where they exist (nom acc gen dat loc abl voc ins
 % obl sg du pl m f n prs pst fut prf imp sbjv cond proh ind inf ptcp cvb pass
 % caus neg dem rel poss refl adj adv incl); otherwise labels customary in
-% Indo-European studies (act mid aor ipf opt inj prec gdv des int ...).
+% Indo-European studies (act mid aor impf opt inj prec gdv des int ...).
 
 % case
 \__ie_leipzig_entry:nn {N} {nom}
@@ -129,9 +129,9 @@
 \__ie_leipzig_entry:nn {pres} {prs}
 \__ie_leipzig_entry:nn {prs} {prs}
 \__ie_leipzig_entry:nn {Pra} {prs}
-\__ie_leipzig_entry:nn {Impf} {ipf}
-\__ie_leipzig_entry:nn {impf} {ipf}
-\__ie_leipzig_entry:nn {Ipmf} {ipf}
+\__ie_leipzig_entry:nn {Impf} {impf}
+\__ie_leipzig_entry:nn {impf} {impf}
+\__ie_leipzig_entry:nn {Ipmf} {impf}
 \__ie_leipzig_entry:nn {Aor} {aor}
 \__ie_leipzig_entry:nn {aor} {aor}
 \__ie_leipzig_entry:nn {Ao} {aor}
@@ -255,10 +255,14 @@
   }
 \NewDocumentCommand \leipzigfont { m } { \__ie_leipzig_font:n {#1} }
 
+\bool_new:N \l__ie_leipzig_keep_bool
 \cs_new_protected:Npn \__ie_leipzig_flush:
   {
     \tl_if_empty:NF \l__ie_leipzig_word_tl
       {
+        \bool_if:NTF \l__ie_leipzig_keep_bool
+          { \tl_put_right:NV \l__ie_leipzig_out_tl \l__ie_leipzig_word_tl }
+          {
         \prop_get:NVNTF \g__ie_leipzig_prop \l__ie_leipzig_word_tl
           \l__ie_leipzig_label_tl
           {
@@ -266,8 +270,10 @@
               { \exp_not:N \leipzigfont { \exp_not:V \l__ie_leipzig_label_tl } }
           }
           { \tl_put_right:NV \l__ie_leipzig_out_tl \l__ie_leipzig_word_tl }
+          }
         \tl_clear:N \l__ie_leipzig_word_tl
       }
+    \bool_set_false:N \l__ie_leipzig_keep_bool
   }
 
 \cs_new_protected:Npn \__ie_leipzig_step:
@@ -296,6 +302,10 @@
                   {
                     \__ie_leipzig_flush:
                     \tl_put_right:NV \l__ie_leipzig_out_tl \l__ie_leipzig_head_tl
+                    % The letters right after a macro are its argument
+                    % (\=A, \'e): keep them as typed.
+                    \exp_last_unbraced:NV \token_if_cs:NT \l__ie_leipzig_head_tl
+                      { \bool_set_true:N \l__ie_leipzig_keep_bool }
                   }
               }
             \tl_set:Nx \l__ie_leipzig_rest_tl { \tl_tail:N \l__ie_leipzig_rest_tl }
@@ -311,6 +321,7 @@
   {
     \tl_clear:N \l__ie_leipzig_out_tl
     \tl_clear:N \l__ie_leipzig_word_tl
+    \bool_set_false:N \l__ie_leipzig_keep_bool
     \tl_set:Nn \l__ie_leipzig_rest_tl {#1}
     \__ie_leipzig_step:
   }

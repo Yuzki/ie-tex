@@ -22,4 +22,6 @@ TEST 3: Unknown words, notes and groups are kept
 RESULT=Xyz.\leipzigfont {sg} (+\leipzigfont {dat}.)?
 RESULT=\skti {i.s}\leipzigfont {aor}.3\leipzigfont {sg}.\leipzigfont {mid}
 RESULT=\leipzigfont {inf}.II
+RESULT=\leipzigfont {impf}.3\leipzigfont {sg}.\leipzigfont {act}
+RESULT=\=A
 ============================================================
